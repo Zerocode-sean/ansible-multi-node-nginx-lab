@@ -1,5 +1,5 @@
 ---
-- name: Deploy Nginx across Linux servers
+- name: Deploy and Configure Nginx across Linux servers
   hosts: linux_servers
   become: true
   gather_facts: true
@@ -16,3 +16,19 @@
         name: "{{ nginx_service }}"
         state: started
         enabled: true
+
+    - name: Deploy custom Nginx homepage
+      ansible.builtin.template:
+        src: index.html
+        dest: "{{ nginx_web_root }}/index.html"
+        owner: root
+        group: root
+        mode: "0644"
+      notify:
+        - Reload Nginx
+
+  handlers:
+    - name: Reload Nginx
+      ansible.builtin.service:
+        name: "{{ nginx_service }}"
+        state: reloaded
