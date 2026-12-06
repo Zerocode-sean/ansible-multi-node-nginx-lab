@@ -1,0 +1,10 @@
+---
+- name: Gather system information
+  hosts: linux_servers
+  gather_facts: true
+
+  tasks:
+    - name: Display operating system information
+      ansible.builtin.debug:
+        msg: >-
+          {{ ansible_distribution }} {{ ansible_distribution_version }}
