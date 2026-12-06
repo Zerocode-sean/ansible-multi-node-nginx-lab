@@ -108,7 +108,7 @@ Add a line containing the managed-node username, for example:
 sean ALL=(ALL) NOPASSWD:ALL
 ```
 
-Use a similar entry for `darkcoder` on the second managed node. Restrict sudo privileges to the required commands for a production environment.
+Use a similar entry for `node-2` on the second managed node. Restrict sudo privileges to the required commands for a production environment.
 
 ### 3. Create an SSH key on the control node
 
@@ -125,8 +125,8 @@ Press Enter to accept the default key location and optionally enter a passphrase
 Use `ssh-copy-id` to enable passwordless authentication from the control node:
 
 ```bash
-ssh-copy-id sean@192.168.47.4
-ssh-copy-id darkcoder@192.168.49.3
+ssh-copy-id user@host
+ssh-copy-id user@host
 ```
 
 The first connection will ask to accept the host key and request the managed-node user's password. Subsequent SSH and Ansible connections should authenticate without a password.
@@ -134,8 +134,8 @@ The first connection will ask to accept the host key and request the managed-nod
 Test the connections directly:
 
 ```bash
-ssh sean@192.168.47.4
-ssh darkcoder@192.168.49.3
+ssh user@host
+ssh user@host
 ```
 
 Exit each SSH session by typing `exit`.
@@ -146,10 +146,10 @@ Update `inventory/hosts.ini` with the IP addresses and SSH users for your manage
 
 ```ini
 [debian]
-node1 ansible_host=192.168.47.4 ansible_user=sean
+node1 ansible_host=IP ansible_user=hostname
 
 [kali]
-node2 ansible_host=192.168.49.3 ansible_user=darkcoder
+node2 ansible_host=IP ansible_user=hostname
 
 [linux_servers:children]
 debian
@@ -191,8 +191,8 @@ Verify Ansible and SSH access:
 
 ```bash
 ansible --version
-ssh sean@192.168.47.4
-ssh darkcoder@192.168.49.3
+ssh user@host-ip
+ssh user@host-ip
 ```
 
 ## Configure Inventory
