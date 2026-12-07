@@ -315,6 +315,9 @@ Run commands from the project root and confirm `ansible.cfg` contains:
 inventory = ./inventory/hosts.ini
 ```
 
+## Technical documentation ,  Lessons Learnt && Troubleshooting Guides
+
+For Technical documentation, troubleshooting guides and lessons learnt throughout this project , [ See](docs/troubleshooting.md)
 ## License
 
 See `LICENSE` for license information.
