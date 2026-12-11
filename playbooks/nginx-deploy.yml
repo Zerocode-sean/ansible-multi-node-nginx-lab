@@ -6,10 +6,10 @@
 
   tasks:
     - name: Install Nginx
-      ansible.builtin.apt:
+      ansible.builtin.package:
         name: "{{ nginx_package }}"
         state: present
-        update_cache: true
+
 
     - name: Start and enable Nginx service
       ansible.builtin.service:
