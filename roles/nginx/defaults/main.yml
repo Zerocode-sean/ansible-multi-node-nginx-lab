@@ -1,0 +1,5 @@
+---
+nginx_package: nginx
+nginx_service: nginx
+nginx_web_root: /var/www/html
+nginx_config_file: /etc/nginx/conf.d/default.conf

@@ -1,34 +1,8 @@
 ---
-- name: Deploy and Configure Nginx across Linux servers
-  hosts: linux_servers
+- name: Deploy Nginx across linux Servers
+  hosts: all
   become: true
   gather_facts: true
 
-  tasks:
-    - name: Install Nginx
-      ansible.builtin.package:
-        name: "{{ nginx_package }}"
-        state: present
-
-
-    - name: Start and enable Nginx service
-      ansible.builtin.service:
-        name: "{{ nginx_service }}"
-        state: started
-        enabled: true
-
-    - name: Deploy custom Nginx homepage
-      ansible.builtin.template:
-        src: index.html
-        dest: "{{ nginx_web_root }}/index.html"
-        owner: root
-        group: root
-        mode: "0644"
-      notify:
-        - Reload Nginx
-
-  handlers:
-    - name: Reload Nginx
-      ansible.builtin.service:
-        name: "{{ nginx_service }}"
-        state: reloaded
+  roles:
+    - nginx
